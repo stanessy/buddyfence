@@ -132,6 +132,7 @@ const header = (isHome) => `
     <nav class="site-nav">
       <a class="hide-m" href="/#services">Services</a>
       ${PROJECTS.length ? '<a class="hide-m" href="/projects/">Our Work</a>' : ''}
+      <a class="hide-m" href="/services/commercial-fencing/">Commercial</a>
       <a class="hide-m" href="/#reviews">Reviews</a>
       <a class="hide-m" href="/#faq">FAQ</a>
       <a class="phone-link" href="${telHref()}">${ico('phone', 16)} ${SITE.phone}</a>
