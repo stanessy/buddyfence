@@ -807,3 +807,11 @@ var BT_BOOK = {
     start();
   }
 })();
+
+// Site traffic count for the Buddy Built admin (Site traffic page): no cookie, and it never holds up the page.
+(function () {
+  try {
+    var base = window.BT_API_BASE || (location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? 'http://localhost:5001' : 'https://buddybuilt.com');
+    navigator.sendBeacon(base + '/api/public/visit', JSON.stringify({ path: location.pathname, referrer: document.referrer, utmSource: new URLSearchParams(location.search).get('utm_source') }));
+  } catch (e) { /* counting never breaks a page */ }
+})();
